@@ -1,0 +1,111 @@
+@startuml
+title Diagrama de Clases - Gama Gamer
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+skinparam class {
+    BackgroundColor #EAF2FF
+    BorderColor #2563EB
+    ArrowColor #475569
+    FontColor #172554
+}
+
+class Usuario {
+    - id_usuario: int
+    - nombre: String
+    - correo: String
+    - contrasenaHash: String
+    - rol: String
+    --
+    + registrarse(): void
+    + iniciarSesion(): boolean
+    + cerrarSesion(): void
+    + actualizarPerfil(): void
+}
+
+class Equipo {
+    - id_equipo: int
+    - nombre: String
+    - tipo: String
+    - estado: String
+    - descripcion: String
+    --
+    + consultarDisponibilidad(): boolean
+    + cambiarEstado(): void
+    + actualizarInformacion(): void
+}
+
+class Reserva {
+    - id_reserva: int
+    - fecha: Date
+    - hora_inicio: Time
+    - hora_fin: Time
+    - estado: String
+    --
+    + crearReserva(): void
+    + consultarReserva(): void
+    + cancelarReserva(): void
+    + confirmarReserva(): void
+}
+
+class Torneo {
+    - id_torneo: int
+    - nombre: String
+    - descripcion: String
+    - fecha: Date
+    - estado: String
+    --
+    + crearTorneo(): void
+    + editarTorneo(): void
+    + publicarTorneo(): void
+    + consultarTorneos(): void
+}
+
+class Preinscripcion {
+    - id_preinscripcion: int
+    - fecha_preinscripcion: Date
+    - estado: String
+    --
+    + registrarPreinscripcion(): void
+    + cancelarPreinscripcion(): void
+    + consultarPreinscripcion(): void
+}
+
+' Relaciones entre las clases
+
+Usuario "1" -- "0..*" Reserva : realiza
+
+Equipo "1" -- "0..*" Reserva : corresponde a
+
+Usuario "1" -- "0..*" Preinscripcion : realiza
+
+Torneo "1" -- "0..*" Preinscripcion : recibe
+
+note right of Usuario
+  Roles:
+  Administrador
+  Cliente
+end note
+
+note right of Reserva
+  Estados:
+  Pendiente
+  Confirmada
+  Cancelada
+  Finalizada
+end note
+
+note right of Equipo
+  Estados:
+  Disponible
+  Ocupado
+  Fuera de servicio
+end note
+
+note right of Preinscripcion
+  Un cliente solo puede
+  preinscribirse una vez
+  al mismo torneo.
+end note
+@enduml

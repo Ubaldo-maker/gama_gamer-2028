@@ -1,0 +1,93 @@
+@startuml
+left to right direction
+hide stereotype
+
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam nodesep 45
+skinparam ranksep 55
+skinparam linetype polyline
+
+skinparam actor {
+  BackgroundColor #DBEAFE
+  BorderColor #2563EB
+  FontColor #172554
+}
+
+skinparam actor<<Invitado>> {
+  BackgroundColor #2563EB
+  BorderColor #1D4ED8
+  FontColor #172554
+}
+
+skinparam actor<<Cliente>> {
+  BackgroundColor #8B5CF6
+  BorderColor #6D28D9
+  FontColor #172554
+}
+
+skinparam actor<<Administrador>> {
+  BackgroundColor #0F766E
+  BorderColor #115E59
+  FontColor #172554
+}
+
+skinparam usecase {
+  BackgroundColor #DBEAFE
+  BorderColor #2563EB
+  FontColor #172554
+}
+
+skinparam rectangle {
+  BackgroundColor #EDE9FE
+  BorderColor #172554
+  FontColor #172554
+}
+
+skinparam ArrowColor #475569
+skinparam ArrowThickness 1.5
+
+actor Invitado as I <<Invitado>>
+actor Cliente as C <<Cliente>>
+actor Administrador as A <<Administrador>>
+
+rectangle "Sistema de Gestión Gama Gamer" {
+
+  usecase "Registrar usuario" as UC01
+  usecase "Iniciar sesión" as UC02
+  usecase "Consultar catálogo de equipos" as UC03
+  usecase "Consultar disponibilidad" as UC04
+  usecase "Solicitar reserva" as UC05
+  usecase "Consultar reservas propias" as UC06
+  usecase "Cancelar reserva" as UC07
+  usecase "Consultar torneos y eventos" as UC08
+  usecase "Preinscribirse a torneos" as UC09
+  usecase "Gestionar solicitudes de reserva" as UC10
+  usecase "Gestionar usuarios" as UC11
+  usecase "Gestionar equipos" as UC12
+  usecase "Gestionar torneos" as UC13
+}
+
+I -- UC01
+I -- UC03
+
+C -- UC02
+C -- UC03
+C -- UC04
+C -- UC05
+C -- UC06
+C -- UC07
+C -- UC08
+C -- UC09
+
+A -- UC02
+A -- UC10
+A -- UC11
+A -- UC12
+A -- UC13
+
+UC05 ..> UC04 : <<include>>
+
+@enduml
