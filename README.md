@@ -1,26 +1,36 @@
-# Gama Gamer - Sistema de Gestión para Salones de Videojuegos
+Gama Gamer - Sistema de Gestión para Salones de Videojuegos
 
-Proyecto formativo independiente (Tecnología en Análisis y Desarrollo de Software - SENA).
-No es una plataforma oficial ni está integrada a sistemas externos.
+Proyecto formativo independiente del programa Tecnología en Análisis y Desarrollo de Software (ADSO) del SENA.
 
-Aplicación web integral para la gestión de un salón de videojuegos, permitiendo administrar usuarios, equipos, catálogos interactivos y validación de reservas.
+Gama Gamer es una aplicación web para la gestión de un salón de videojuegos. Permite administrar usuarios, consultar equipos disponibles, gestionar reservas y participar en torneos.
 
-## Tecnologías
+Tecnologías
 
-- Frontend: HTML5, CSS3 y JavaScript nativo
-- Backend: Node.js con Express
-- Base de datos: PostgreSQL
-- Control de versiones: Git y GitHub
+- Frontend: HTML5, CSS3 y JavaScript nativo.
+- Backend: Python con Flask.
+- Base de datos: PostgreSQL.
+- Conexión a base de datos: Psycopg.
+- Control de versiones: Git y GitHub.
 
-## Estado
+Estado del proyecto
 
-En desarrollo. Se utilizan únicamente datos ficticios para las pruebas del sistema.
+En desarrollo. Se utilizan datos ficticios para las pruebas del sistema.
 
-## Estructura
+Estructura del proyecto
 
-- `frontend/`: páginas, estilos y scripts del navegador
-- `backend/`: API REST (Express)
-- `database/`: migraciones y datos de prueba
-- `docs/`: documentación del proyecto
+- "frontend/": páginas, estilos y scripts del navegador.
+- "backend/": aplicación y API REST desarrollada con Flask.
+- "database/": modelo y documentación de la base de datos.
+- "docs/": documentación del proyecto.
+- "Diagramas/": diagramas de análisis y diseño del sistema.
 
-La guía completa de instalación se irá completando por etapas.
+Funcionalidades en desarrollo
+
+- Registro de usuarios.
+- Inicio y cierre de sesión.
+- Gestión de equipos.
+- Consulta de disponibilidad.
+- Gestión de reservas.
+- Gestión de torneos.
+
+La guía de instalación y configuración se completará durante el desarrollo del proyecto.

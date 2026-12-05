@@ -22,3 +22,19 @@ Thumbs.db
 
 # Cobertura de pruebas
 coverage/
+
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Pruebas y caché
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
