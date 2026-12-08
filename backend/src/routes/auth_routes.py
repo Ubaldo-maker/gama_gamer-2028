@@ -1,6 +1,6 @@
 from flask import Blueprint, request
 
-from src.controllers.auth_controller import iniciar_sesion, cerrar_sesion
+from src.controllers.auth_controller import iniciar_sesion, cerrar_sesion, consultar_perfil
 
 
 auth_bp = Blueprint("autenticacion", __name__)
@@ -17,3 +17,8 @@ def login():
 def logout():
 
     return cerrar_sesion()
+
+@auth_bp.route("/api/auth/perfil", methods=["GET"])
+def perfil():
+
+    return consultar_perfil()

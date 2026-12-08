@@ -1,6 +1,8 @@
 from flask import jsonify, session
 
 from src.services.auth_service import autenticar_usuario
+from src.services.usuario_service import obtener_perfil_usuario
+
 
 
 def iniciar_sesion(datos):
@@ -57,3 +59,31 @@ def cerrar_sesion():
     return jsonify({
         "mensaje": "Sesión cerrada correctamente"
     }), 200
+
+
+def consultar_perfil():
+
+    id_usuario = session.get("id_usuario")
+
+    if id_usuario is None:
+        return jsonify({
+            "mensaje": "Debes iniciar sesión para consultar tu perfil"
+        }), 401
+
+    try:
+        usuario = obtener_perfil_usuario(id_usuario)
+
+        if usuario is None:
+            return jsonify({
+                "mensaje": "Usuario no encontrado"
+            }), 404
+
+        return jsonify({
+            "mensaje": "Perfil consultado correctamente",
+            "usuario": usuario
+        }), 200
+
+    except Exception:
+        return jsonify({
+            "mensaje": "Error al consultar el perfil"
+        }), 500

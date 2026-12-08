@@ -14,24 +14,30 @@ def crear_usuario(datos):
                 "mensaje": mensaje
             }), 400
 
+        # El servidor asigna automáticamente el rol Cliente.
+        id_rol = 2
+
         id_usuario = registrar_usuario(
             datos["nombre"],
             datos["apellido"],
             datos["correo"],
             datos["password"],
-            datos["id_rol"]
+            id_rol
         )
+
         if id_usuario is None:
             return jsonify({
-        "mensaje": "Este correo electrónico ya está registrado"
-    }), 409
+                "mensaje": "Este correo electrónico ya está registrado"
+            }), 409
 
         return jsonify({
             "mensaje": "Usuario registrado correctamente",
             "id_usuario": id_usuario
         }), 201
 
-    except Exception:
+    except Exception as error:
+        print(f"ERROR AL REGISTRAR USUARIO: {error}")
+
         return jsonify({
             "mensaje": "Error al registrar el usuario"
         }), 500
